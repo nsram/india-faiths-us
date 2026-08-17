@@ -94,10 +94,10 @@
       text-transform: uppercase;
     }
     h1 {
-      max-width: 900px;
+      max-width: 1000px;
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.45rem, 6vw, 5.25rem);
+      font-size: clamp(2.45rem, 5.4vw, 4.9rem);
       line-height: .98;
       letter-spacing: -.045em;
     }
@@ -130,6 +130,7 @@
     .intro-grid {
       display: grid;
       grid-template-columns: 1.65fr 1fr;
+      align-items: start;
       gap: 1.2rem;
       margin-top: -1.55rem;
       position: relative;
@@ -172,14 +173,16 @@
       backdrop-filter: blur(14px);
     }
     .control-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: .7rem;
-      flex-wrap: wrap;
     }
     .search {
-      min-width: min(100%, 280px);
-      flex: 1 1 300px;
+      min-width: 0;
+      width: 100%;
+      grid-column: 1;
+      grid-row: 1;
       padding: .72rem .9rem;
       color: var(--ink);
       background: var(--surface);
@@ -188,7 +191,13 @@
       outline: none;
     }
     .search:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(23,110,106,.13); }
-    .filters { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .filters {
+      display: flex;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      gap: .4rem;
+      flex-wrap: wrap;
+    }
     .filter, .print-btn {
       border: 1px solid #bfc4bf;
       border-radius: 999px;
@@ -200,7 +209,7 @@
       font-weight: 700;
     }
     .filter:hover, .filter.active { border-color: var(--teal); background: var(--teal); color: white; }
-    .print-btn { border-radius: 10px; }
+    .print-btn { grid-column: 2; grid-row: 1; border-radius: 10px; }
     .print-btn:hover { border-color: var(--saffron); color: var(--saffron); }
     .results-note { margin: .55rem .2rem 0; color: var(--muted); font-size: .78rem; }
 
@@ -364,6 +373,8 @@
       .intro-grid { margin-top: -1rem; }
       .panel { padding: 1.1rem; }
       .quick-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .control-row { display: flex; flex-wrap: wrap; }
+      .search { min-width: min(100%, 280px); flex: 1 1 300px; }
       .profile header { display: block; }
       .badge { display: inline-block; margin-top: .55rem; }
       .filter { font-size: .75rem; }
