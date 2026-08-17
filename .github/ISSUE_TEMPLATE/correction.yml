@@ -1,0 +1,43 @@
+name: Correction or addition
+description: Report an error, broken link, omission, or proposed organization.
+title: "[Correction/Add]: "
+body:
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Type of request
+      options:
+        - Factual correction
+        - Broken or outdated link
+        - Missing organization
+        - Update to an existing organization
+        - Other editorial suggestion
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization or section
+      placeholder: Name the organization or section concerned
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Suggested change
+      description: Identify the current text when applicable and explain what should change.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public sources
+      description: Include links and the date you checked them. Official organizational sources are preferred.
+      placeholder: https://example.org/about — checked YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Optional details that may help evaluate the change.
