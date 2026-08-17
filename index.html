@@ -212,6 +212,7 @@
       font-weight: 700;
     }
     .section-link { text-decoration: none; }
+    .all-link { border-color: var(--teal); background: var(--teal); color: white; }
     .section-link span { margin-right: .22rem; color: var(--saffron); font-weight: 850; }
     .section-link:hover, .section-link:focus-visible { border-color: var(--teal); background: var(--teal); color: white; }
     .section-link:hover span, .section-link:focus-visible span { color: #ffd9bd; }
@@ -424,7 +425,8 @@
     <section class="controls-wrap" aria-label="Search and section navigation">
       <div class="control-row">
         <input class="search" id="search" type="search" placeholder="Search all organizations, practices, and communities…" aria-label="Search all profiles">
-        <nav class="section-nav" aria-label="Browse numbered sections">
+        <nav class="section-nav" aria-label="Browse all or numbered sections">
+          <button class="section-link all-link" id="allSections" type="button">All</button>
           <a class="section-link" href="#devotional"><span>01</span>Devotional &amp; temple</a>
           <a class="section-link" href="#mathas"><span>02</span>Traditional maṭhas</a>
           <a class="section-link" href="#contemplative"><span>03</span>Vedanta &amp; contemplative</a>
@@ -1214,6 +1216,7 @@
       const profiles = [...document.querySelectorAll('.profile')];
       const sections = [...document.querySelectorAll('[data-section]')];
       const search = document.getElementById('search');
+      const allSections = document.getElementById('allSections');
       const note = document.getElementById('resultsNote');
 
       function applySearch() {
@@ -1238,6 +1241,12 @@
       }
 
       search.addEventListener('input', applySearch);
+      allSections.addEventListener('click', () => {
+        search.value = '';
+        applySearch();
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
       applySearch();
     })();
   </script>
