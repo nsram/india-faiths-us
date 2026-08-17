@@ -12,11 +12,14 @@ The published site is intentionally a working reference rather than a census. Er
 
 The site will appear at:
 
-`https://nsram.github.io/india-faiths-us/`
+`https://YOUR-USERNAME.github.io/india-faiths-us/`
+
+Replace `YOUR-USERNAME` with the GitHub account or organization name that owns the repository.
 
 ## Repository contents
 
-- `index.html` — the complete site, including its styling and search/filter behavior
+- `index.html` — the complete site, including its styling, search, and numbered navigation
+- `favicon.svg`, `favicon.ico`, and `apple-touch-icon.png` — browser and device icons
 - `CONTRIBUTING.md` — guidance for corrections and proposed additions
 - `.github/ISSUE_TEMPLATE/correction.yml` — a structured correction/addition form
 - `.nojekyll` — tells GitHub Pages to publish the repository as a plain static site
