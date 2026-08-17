@@ -191,14 +191,14 @@
       outline: none;
     }
     .search:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(23,110,106,.13); }
-    .filters {
+    .section-nav {
       display: flex;
       grid-column: 1 / -1;
       grid-row: 2;
       gap: .4rem;
       flex-wrap: wrap;
     }
-    .filter, .print-btn {
+    .section-link, .print-btn {
       border: 1px solid #bfc4bf;
       border-radius: 999px;
       padding: .48rem .72rem;
@@ -208,21 +208,13 @@
       font-size: .8rem;
       font-weight: 700;
     }
-    .filter:hover, .filter.active { border-color: var(--teal); background: var(--teal); color: white; }
+    .section-link { text-decoration: none; }
+    .section-link span { margin-right: .22rem; color: var(--saffron); font-weight: 850; }
+    .section-link:hover, .section-link:focus-visible { border-color: var(--teal); background: var(--teal); color: white; }
+    .section-link:hover span, .section-link:focus-visible span { color: #ffd9bd; }
     .print-btn { grid-column: 2; grid-row: 1; border-radius: 10px; }
     .print-btn:hover { border-color: var(--saffron); color: var(--saffron); }
     .results-note { margin: .55rem .2rem 0; color: var(--muted); font-size: .78rem; }
-
-    .contents {
-      margin-bottom: 2.5rem;
-      padding: 1.15rem 1.3rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-    .contents h2 { margin: 0 0 .7rem; font-size: 1rem; }
-    .contents-links { display: flex; flex-wrap: wrap; gap: .45rem .9rem; }
-    .contents a { font-size: .87rem; font-weight: 650; }
 
     .method {
       display: grid;
@@ -237,7 +229,7 @@
     .model-table th, .model-table td { padding: .55rem .45rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .model-table th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 
-    .org-section { scroll-margin-top: 7.7rem; margin: 3.5rem 0; }
+    .org-section { scroll-margin-top: 12.5rem; margin: 3.5rem 0; }
     .section-head {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -364,6 +356,7 @@
       .intro-grid, .method, .cards { grid-template-columns: 1fr; }
       .hero-inner { padding-top: 3.7rem; }
       .controls-wrap { position: static; }
+      .org-section { scroll-margin-top: 1rem; }
       .section-head { grid-template-columns: auto 1fr; }
     }
     @media (max-width: 520px) {
@@ -377,13 +370,13 @@
       .search { min-width: min(100%, 280px); flex: 1 1 300px; }
       .profile header { display: block; }
       .badge { display: inline-block; margin-top: .55rem; }
-      .filter { font-size: .75rem; }
+      .section-link { font-size: .75rem; }
     }
     @media print {
       :root { --paper: white; --surface: white; }
       body { background: white; font-size: 10.5pt; }
       .hero { color: black; background: white; border-bottom: 2px solid #777; }
-      .hero::after, .controls-wrap, .contents { display: none !important; }
+      .hero::after, .controls-wrap { display: none !important; }
       .hero-inner { padding: 1rem 0; }
       .hero-deck, .hero-meta span, .kicker { color: #333; }
       .page { max-width: none; padding: 0; }
@@ -403,7 +396,7 @@
     <div class="hero-inner">
       <p class="kicker">A sourced institutional landscape · United States</p>
       <h1>India-Origin Religious and Spiritual Organizations</h1>
-      <p class="hero-deck">A structured guide to temples, missions, lineages, yoga and meditation movements, and religion-linked community organizations with an established U.S. presence.</p>
+      <p class="hero-deck">A structured guide to places of worship, missions, lineages, yoga and meditation movements, and religion-linked community organizations with an established U.S. presence.</p>
       <div class="hero-meta">
         <span>Reviewed 17 August 2026</span>
         <span>Official sources prioritized</span>
@@ -417,7 +410,7 @@
       <div class="panel">
         <h2>How to read this guide</h2>
         <p class="scope-note"><strong>“India-origin” describes the institutional connection, not necessarily the historical birthplace of the religion.</strong> The guide therefore includes India-founded movements, U.S. organizations created by Indian teachers, formal diaspora jurisdictions, and communities whose American structure remains closely connected to India. Christianity, Islam, and Zoroastrianism did not originate in India, but the organizations included here arise from distinctly Indian communities or institutions. A final, explicitly adjacent section covers non-Indian-origin movements with major Indian affiliates; those entries are not reclassified as India-origin.</p>
-        <p class="scope-note"><strong>The eyebrow identifies tradition and organizational model; the gray badge summarizes the verifiable U.S. footprint.</strong> Sections are grouped by their relationship to India. Within each section, related institutional families are kept together, followed by broader formal networks, permanent campuses, multi-city organizations, and decentralized or emerging forms. The sequence is not a ranking.</p>
+        <p class="scope-note"><strong>The small label above each organization’s name identifies its tradition and organizational model; the gray badge summarizes its verifiable U.S. footprint.</strong> Sections are grouped by their relationship to India. Within each section, related institutional families are kept together, followed by broader formal networks, permanent campuses, multi-city organizations, and decentralized or emerging forms. The sequence is not a ranking.</p>
       </div>
       <div class="panel quick-facts" aria-label="Guide statistics">
         <div class="fact"><b>14</b><span>major sections</span></div>
@@ -426,49 +419,29 @@
       </div>
     </section>
 
-    <section class="controls-wrap" aria-label="Search and filters">
+    <section class="controls-wrap" aria-label="Search and section navigation">
       <div class="control-row">
-        <input class="search" id="search" type="search" placeholder="Search organizations, practices, communities…" aria-label="Search profiles">
-        <div class="filters" role="group" aria-label="Filter by tradition">
-          <button class="filter active" data-filter="all" type="button">All</button>
-          <button class="filter" data-filter="hindu" type="button">Hindu &amp; Indian spiritual</button>
-          <button class="filter" data-filter="matha" type="button">Maṭhas</button>
-          <button class="filter" data-filter="yoga" type="button">Yoga</button>
-          <button class="filter" data-filter="civic" type="button">Civic</button>
-          <button class="filter" data-filter="buddhist" type="button">Buddhist</button>
-          <button class="filter" data-filter="jain" type="button">Jain</button>
-          <button class="filter" data-filter="sikh" type="button">Sikh</button>
-          <button class="filter" data-filter="christian" type="button">Christian</button>
-          <button class="filter" data-filter="muslim" type="button">Muslim</button>
-          <button class="filter" data-filter="zoroastrian" type="button">Zoroastrian</button>
-          <button class="filter" data-filter="other" type="button">Other traditions</button>
-          <button class="filter" data-filter="adjacent" type="button">International / India-linked</button>
-        </div>
+        <input class="search" id="search" type="search" placeholder="Search all organizations, practices, and communities…" aria-label="Search all profiles">
+        <nav class="section-nav" aria-label="Browse numbered sections">
+          <a class="section-link" href="#devotional"><span>01</span>Devotional &amp; temple</a>
+          <a class="section-link" href="#mathas"><span>02</span>Traditional maṭhas</a>
+          <a class="section-link" href="#contemplative"><span>03</span>Vedanta &amp; contemplative</a>
+          <a class="section-link" href="#spiritual"><span>04</span>Modern spiritual</a>
+          <a class="section-link" href="#yoga"><span>05</span>Yoga institutions</a>
+          <a class="section-link" href="#civic"><span>06</span>Hindu civic</a>
+          <a class="section-link" href="#buddhist"><span>07</span>Buddhist</a>
+          <a class="section-link" href="#jain"><span>08</span>Jain</a>
+          <a class="section-link" href="#sikh"><span>09</span>Sikh</a>
+          <a class="section-link" href="#christian"><span>10</span>Indian Christian</a>
+          <a class="section-link" href="#muslim"><span>11</span>Indian Muslim</a>
+          <a class="section-link" href="#zoroastrian"><span>12</span>Zoroastrian / Parsi</a>
+          <a class="section-link" href="#other-traditions"><span>13</span>Other traditions</a>
+          <a class="section-link" href="#adjacent"><span>14</span>India-linked adjacent</a>
+        </nav>
         <button class="print-btn" type="button" onclick="window.print()">Print</button>
       </div>
       <p class="results-note" id="resultsNote" aria-live="polite"></p>
     </section>
-
-    <nav class="contents" aria-label="Contents">
-      <h2>Contents</h2>
-      <div class="contents-links">
-        <a href="#method">Scope &amp; method</a>
-        <a href="#devotional">Hindu devotional &amp; denominational</a>
-        <a href="#mathas">Traditional maṭhas &amp; acharya institutions</a>
-        <a href="#contemplative">Vedanta, Kriya &amp; contemplative</a>
-        <a href="#spiritual">Modern meditation &amp; guru-led</a>
-        <a href="#yoga">Yoga institutions</a>
-        <a href="#civic">Hindu civic ecosystem</a>
-        <a href="#buddhist">Buddhist &amp; Ambedkarite</a>
-        <a href="#jain">Jain</a>
-        <a href="#sikh">Sikh</a>
-        <a href="#christian">Indian Christian</a>
-        <a href="#muslim">Indian &amp; South Asian Muslim</a>
-        <a href="#zoroastrian">Zoroastrian / Parsi</a>
-        <a href="#other-traditions">Other Indian diaspora traditions</a>
-        <a href="#adjacent">Non-Indian-origin / major Indian affiliate</a>
-      </div>
-    </nav>
 
     <section class="method" id="method">
       <div class="panel">
@@ -1239,20 +1212,15 @@
       const profiles = [...document.querySelectorAll('.profile')];
       const sections = [...document.querySelectorAll('[data-section]')];
       const search = document.getElementById('search');
-      const buttons = [...document.querySelectorAll('.filter')];
       const note = document.getElementById('resultsNote');
-      let active = 'all';
 
-      function applyFilters() {
+      function applySearch() {
         const query = search.value.trim().toLowerCase();
         let shown = 0;
 
         profiles.forEach(profile => {
-          const categories = profile.dataset.category.split(/\s+/);
           const haystack = `${profile.dataset.search || ''} ${profile.textContent}`.toLowerCase();
-          const categoryMatch = active === 'all' || categories.includes(active);
-          const searchMatch = !query || haystack.includes(query);
-          const visible = categoryMatch && searchMatch;
+          const visible = !query || haystack.includes(query);
           profile.classList.toggle('hidden', !visible);
           if (visible) shown += 1;
         });
@@ -1262,18 +1230,13 @@
           section.classList.toggle('hidden', visibleCards === 0);
         });
 
-        note.textContent = `Showing ${shown} of ${profiles.length} profiles`;
+        note.textContent = query
+          ? `Showing ${shown} of ${profiles.length} profiles`
+          : `${profiles.length} profiles across ${sections.length} numbered sections`;
       }
 
-      buttons.forEach(button => {
-        button.addEventListener('click', () => {
-          active = button.dataset.filter;
-          buttons.forEach(item => item.classList.toggle('active', item === button));
-          applyFilters();
-        });
-      });
-      search.addEventListener('input', applyFilters);
-      applyFilters();
+      search.addEventListener('input', applySearch);
+      applySearch();
     })();
   </script>
 </body>
