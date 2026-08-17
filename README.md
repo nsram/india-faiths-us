@@ -12,9 +12,7 @@ The published site is intentionally a working reference rather than a census. Er
 
 The site will appear at:
 
-`https://YOUR-USERNAME.github.io/india-faiths-us/`
-
-Replace `YOUR-USERNAME` with the GitHub account or organization name that owns the repository.
+`https://nsram.github.io/india-faiths-us/`
 
 ## Repository contents
 
