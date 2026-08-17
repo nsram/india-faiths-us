@@ -6,15 +6,9 @@ The published site is intentionally a working reference rather than a census. Er
 
 ## Publish with GitHub Pages
 
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select the `main` branch and `/ (root)`, then save.
-
 The site will appear at:
 
-`https://YOUR-USERNAME.github.io/india-faiths-us/`
-
-Replace `YOUR-USERNAME` with the GitHub account or organization name that owns the repository.
+`https://nsram.github.io/india-faiths-us/`
 
 ## Repository contents
 
